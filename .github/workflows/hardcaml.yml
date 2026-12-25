@@ -14,7 +14,8 @@ jobs:
         with:
           ocaml-compiler: 4.14.2
           dune-cache: true
-      - run: opam install . --deps-only --yes
+          opam-pin: false
+      - run: opam install --yes hardcaml.v0.16.0 dune
       - run: opam exec -- make generate
       - uses: actions/upload-artifact@v6
         with:

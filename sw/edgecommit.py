@@ -22,8 +22,8 @@ def timing(layout: str, period: int, slots: int) -> dict:
     """Report one-reply timing. Phase 0 is a grant on the final input sample."""
     if period < 12 or period % 2:
         raise ValueError("choose an even SPI bit period of at least 12 core cycles")
-    if not 1 <= slots <= 256:
-        raise ValueError("grant spacing must be between 1 and 256 core cycles")
+    if not 1 <= slots <= 64:
+        raise ValueError("grant spacing must be between 1 and 64 core cycles")
     plan = LAYOUTS[layout]
     limit = schedule.bound(plan, period, direct=layout == "direct")
     failures = []

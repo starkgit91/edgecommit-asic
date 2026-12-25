@@ -8,14 +8,19 @@ generate:
 check-generated: generate
 	git diff --exit-code -- src/project.v formal/retire.v
 model:
-	python3 edgecommit.py --csv build-vectors.csv
-	cmp test/original_vectors.csv build-vectors.csv
+	python3 test/reproduce.py
 	python3 sw/edgecommit.py --selftest
 	python3 sw/schedule.py | diff - reports/schedule.txt
 	python3 test/pio_software.py
 test:
 	cd test && $(MAKE) && python3 -m cocotb_tools.check_results results.xml
+	python3 scripts/validate_edges.py test/output/edges.json
 synth:
 	yosys -p 'read_verilog src/sram_bb.v src/project.v; synth -top tt_um_edgecommit; check -assert; stat'
 formal:
-	cd formal && yosys -s prove.ys
+	cd formal && yosys -s prove.ys && yosys -s pads.ys
+
+.PHONY: fpga
+fpga:
+	mkdir -p build
+	yosys -p 'read_verilog src/project.v fpga/ram.v; synth_ice40 -top tt_um_edgecommit -json build/edgecommit.json; stat'

@@ -21,3 +21,4 @@ build/
 
 build-vectors.csv
 *.v.new
+/test/output/
