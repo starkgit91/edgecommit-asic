@@ -1,0 +1,36 @@
+# Address-only write probe, nominal <= 100 kHz at 60 MHz.
+# External pull-ups on SDA=UIO2, SCL=UIO3. Mailbox 0=ACK, 1=NACK.
+TX 0xa0
+COUNT 8
+# Assumes an idle bus at launch.
+DELAY 310
+OE 4
+DELAY 290
+OE 12
+data:
+DELAY 3
+SEND 4 MSB OD
+DELAY 304
+XOR 8 OE
+WAIT UIO3 1
+DELAY 286
+XOR 8 OE
+LOOP data
+DELAY 3
+OE 8
+DELAY 304
+OE 0
+WAIT UIO3 1
+DELAY 145
+IN UIO2 MSB
+DELAY 141
+OE 8
+DELAY 4
+OE 12
+DELAY 304
+OE 4
+WAIT UIO3 1
+DELAY 290
+OE 0
+PUSH
+HALT

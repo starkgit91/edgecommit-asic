@@ -1,0 +1,12 @@
+Round-trip verified: 18 layouts x 10 tables x 256 addresses.
+Bit period 12 ticks. One read grant every 24 ticks. Ready by tick 5.
+Layout           reads   max service   passing grant phases
+wait for byte       1            4              4/24
+8                   1           16             16/24
+4+4                 2           28             24/24
+2+4+2               3           32             24/24
+1+4+2+1             4           32             24/24
+Early pair guess + retry (up to 2 reads): 16/24 phases safe for both choices.
+Fewest reads meeting service bound, breaking ties by margin: 4+4
+Pair failure: grant phase 5 [(request, grant, return, due)] [(-11, 5, 6, 5)]
+4+4 same phase: [(-23, -19, -18, 5), (-18, 5, 6, 53)]

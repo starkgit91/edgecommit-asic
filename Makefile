@@ -1,0 +1,21 @@
+.PHONY: generate check-generated model test synth formal
+generate:
+	dune build rtl/emit.exe
+	_build/default/rtl/emit.exe > src/project.v.new
+	_build/default/rtl/emit.exe retire > formal/retire.v.new
+	mv src/project.v.new src/project.v
+	mv formal/retire.v.new formal/retire.v
+check-generated: generate
+	git diff --exit-code -- src/project.v formal/retire.v
+model:
+	python3 edgecommit.py --csv build-vectors.csv
+	cmp test/original_vectors.csv build-vectors.csv
+	python3 sw/edgecommit.py --selftest
+	python3 sw/schedule.py | diff - reports/schedule.txt
+	python3 test/pio_software.py
+test:
+	cd test && $(MAKE) && python3 -m cocotb_tools.check_results results.xml
+synth:
+	yosys -p 'read_verilog src/sram_bb.v src/project.v; synth -top tt_um_edgecommit; check -assert; stat'
+formal:
+	cd formal && yosys -s prove.ys

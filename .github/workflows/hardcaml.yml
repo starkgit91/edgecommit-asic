@@ -1,0 +1,26 @@
+name: Hardcaml
+on:
+  workflow_dispatch:
+  push:
+    paths: ['rtl/**','dune*','edgecommit.opam','src/project.v','formal/**','.github/workflows/hardcaml.yml']
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - uses: ocaml/setup-ocaml@v3
+        with:
+          ocaml-compiler: 4.14.2
+          dune-cache: true
+      - run: opam install . --deps-only --yes
+      - run: opam exec -- make generate
+      - uses: actions/upload-artifact@v6
+        with:
+          name: hardcaml-rtl
+          path: |
+            src/project.v
+            formal/retire.v
+      - name: Compare with checked in RTL when available
+        run: git diff --exit-code -- src/project.v formal/retire.v

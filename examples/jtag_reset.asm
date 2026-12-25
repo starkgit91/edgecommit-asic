@@ -1,0 +1,17 @@
+# TCK=UIO5, TMS=UIO6, TDI=UIO4 held low. Five highs then Run-Test/Idle.
+OUT 0x40
+OE 0x70
+COUNT 5
+DELAY 30
+reset:
+OUT 0x60
+DELAY 29
+OUT 0x40
+DELAY 28
+LOOP reset
+OUT 0
+DELAY 29
+OUT 0x20
+DELAY 29
+OUT 0
+HALT
