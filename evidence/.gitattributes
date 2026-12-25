@@ -1,0 +1,7 @@
+# Preserve the original bytes of the delivered artifacts and generated reports.
+*.v -text
+*.lef -text
+*.gds binary
+*.fst binary
+*.csv -text
+*.rpt -text

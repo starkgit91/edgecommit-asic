@@ -2,6 +2,8 @@
 
 Start with a controller that asks a sensor for a frame and stops halfway. **When should the sensor forget that frame?** You will predict what happens on the wire, edit a program, follow the circuit implementing the rule, check its behavior and inspect the physical chip. You need a computer, GitHub access for hosted runs and disk space for tools. You can do every required exercise without an FPGA or board.
 
+[Open the measured reference results and layout](results.md) after making your predictions.
+
 ## Work in this order
 
 Open one lab at a time. Keep the same checkout and shell variables. Read each command before running it. Stop if a prerequisite fails. Save your artifacts in a folder outside the clone or under ignored `build/`. Use a separate branch for experiments.

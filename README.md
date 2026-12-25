@@ -11,7 +11,7 @@ What happens if an SPI controller stops reading a sensor one bit too early? In t
 
 This is a selected device behavior, with the frame header included and dummy clocks excluded. The fixtures also include ADXL346-like discard and BMI160-like replay. The [profile notes](docs/profiles.md) distinguish documented cases from model choices.
 
-[Watch the 21-second replay](reports/EdgeCommit.mp4) · [Inspect the captured transitions](reports/edges.json) · [Follow the five ASIC labs](docs/start.md)
+[Build report](docs/results.md) · [GDS and netlist](evidence) · [Watch the 21-second replay](reports/EdgeCommit.mp4) · [Inspect the captured transitions](reports/edges.json) · [Follow the five ASIC labs](docs/start.md)
 
 [![Two simulated reads cut at 25 and 26 frame bits](reports/EdgeCommit.png)](reports/EdgeCommit.mp4)
 

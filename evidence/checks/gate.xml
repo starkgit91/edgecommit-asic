@@ -1,0 +1,11 @@
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="1798204591" />
+    <testcase name="loader" classname="test" file="/home/runner/work/edgecommit-asic/edgecommit-asic/test/test.py" lineno="11" time="0.04949498176574707" sim_time_ns="5241.457" ratio_time="105898.75605585823" />
+    <testcase name="protocols" classname="test" file="/home/runner/work/edgecommit-asic/edgecommit-asic/test/test.py" lineno="20" time="6.3435938358306885" sim_time_ns="770977.493" ratio_time="121536.38977408476" />
+    <testcase name="transactions" classname="test" file="/home/runner/work/edgecommit-asic/edgecommit-asic/test/test.py" lineno="26" time="68.48561954498291" sim_time_ns="8856037.411" ratio_time="129312.36469552785" />
+    <testcase name="board_image" classname="test" file="/home/runner/work/edgecommit-asic/edgecommit-asic/test/test.py" lineno="32" time="1.4499905109405518" sim_time_ns="183617.65499999933" ratio_time="126633.69423079451" />
+    <testcase name="input_phase" classname="test" file="/home/runner/work/edgecommit-asic/edgecommit-asic/test/test.py" lineno="38" time="3.956845283508301" sim_time_ns="536853.5250000004" ratio_time="135677.1585782106" />
+    <testcase name="address_and_write" classname="test" file="/home/runner/work/edgecommit-asic/edgecommit-asic/test/test.py" lineno="44" time="5.061202049255371" sim_time_ns="569635.5470000003" ratio_time="112549.45790670575" />
+  </testsuite>
+</testsuites>
