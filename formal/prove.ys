@@ -1,0 +1,5 @@
+read_verilog -formal -sv retire.v properties.sv
+prep -top policy -flatten
+chformal -lower
+opt_clean
+sat -verify -prove-asserts -set-assumes -tempinduct -seq 3 -maxsteps 8 -show-ports

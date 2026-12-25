@@ -73,4 +73,4 @@ The compiler prefers pair if it meets the bound, then split. It rejects unsuppor
 
 [The cocotb suite](../test/spi_cases.py) uses public pins, monitor status and stopped-mode readback. It replays the vectors, sweeps additional deselect positions and tests all four SPI modes with deterministic random inputs. It also checks the 03h window, memory layouts, underrun behavior and capture ring. At 12 clocks per bit each 16-bit trial occupies 210 ticks including setup and release. Seven extra idle ticks move the next trial by exactly one position modulo 24.
 
-These are digital checks. The phase sweep varies memory arbitration, not sub-cycle analog arrival time. Board operation still requires setup and hold margin, synchronizer analysis and measurements through the pads and mux.
+These are digital checks. The 24-offset sweep varies memory arbitration. A separate pin test shifts the external SPI source across six positions within a core clock period. Board operation still requires setup and hold margin, synchronizer analysis and measurements through the pads and mux.

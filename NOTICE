@@ -1,0 +1,19 @@
+EdgeCommit
+CircuitalSociety
+
+The original project, new Hardcaml code, supporting software and documentation
+use the MIT license in LICENSE. Third-party files retain their own notices.
+
+Tiny Tapeout template and workflow scaffolding
+https://github.com/TinyTapeout/ttihp-verilog-template
+Base revision 3b87b05. Adapted for the EdgeCommit top, tests and firmware.
+
+Tiny Tapeout CMOS5L SRAM integration
+https://github.com/TinyTapeout/ttihp-cmos5l-sram-example
+Revision 15ac9bc8560384d1ca7b24e5df0b7b82357d98db.
+Includes the SRAM black box, LibreLane plugin, PDN scripts, test models and
+adaptations to test infrastructure, FPGA memory and physical configuration.
+Copyright 2026 Tiny Tapeout B.V., 2025 IHP PDK Authors and respective
+LibreLane/OpenLane contributors. Apache-2.0. See LICENSE.Apache-2.0.
+
+PDK views are obtained by the build flow and are not bundled in the source.

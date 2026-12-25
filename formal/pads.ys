@@ -1,0 +1,8 @@
+read_verilog ../src/sram_bb.v ../src/project.v
+prep -top tt_um_edgecommit -flatten
+# Treat the macro's data as arbitrary each tick. This is an output-safety
+# proof and makes no assumption about SRAM contents.
+delete t:RM_IHPSG13_1P_256x16_c2_bm_bist
+sat -seq 1 -verify -set rst_n 0 -prove uio_oe 0
+sat -seq 1 -verify -set ena 0 -prove uio_oe 0
+sat -seq 1 -verify -set ui_in[7] 1 -prove uio_oe 0

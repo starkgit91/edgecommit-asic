@@ -1,5 +1,6 @@
 .PHONY: generate check-generated model test synth formal
 generate:
+	mkdir -p src formal
 	dune build rtl/emit.exe
 	_build/default/rtl/emit.exe > src/project.v.new
 	_build/default/rtl/emit.exe retire > formal/retire.v.new
@@ -12,6 +13,7 @@ model:
 	python3 sw/edgecommit.py --selftest
 	python3 sw/schedule.py | diff - reports/schedule.txt
 	python3 test/pio_software.py
+	python3 test/write_software.py
 test:
 	cd test && $(MAKE) && python3 -m cocotb_tools.check_results results.xml
 	python3 scripts/validate_edges.py test/output/edges.json
