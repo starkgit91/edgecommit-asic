@@ -2,7 +2,7 @@ name: Hardcaml
 on:
   workflow_dispatch:
   push:
-    paths: ['rtl/**','dune*','edgecommit.opam','src/project.v','formal/**','.github/workflows/hardcaml.yml']
+    paths: ['Makefile','scripts/normalize_mux.py','rtl/**','dune*','edgecommit.opam','src/project.v','formal/**','.github/workflows/hardcaml.yml']
 permissions:
   contents: read
 jobs:

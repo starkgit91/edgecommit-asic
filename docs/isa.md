@@ -86,6 +86,7 @@ decrement. WAIT has no automatic timeout.
 | `spi_mode0.asm` through `spi_mode3.asm` | UIO4 CS_n, UIO5 SCLK, UIO6 MOSI, UIO7 MISO. Controller exchanges 0x96 for one mailbox byte, MSB first. Each half-period takes 30 clocks, giving 1 MHz. |
 | `i2c_100.asm`, `i2c_400.asm` | UIO2 SDA and UIO3 SCL. Address-only write probe to 7-bit address 0x50, followed by STOP. Mailbox 0 means ACK and 1 means NACK. Waits for SCL to rise after release. |
 | `i2c_target.asm` | Same pins. Receives a single address byte into the mailbox and ACKs 0xa0 only. |
+| [`i2c_write.asm`](i2c_write.md) | Write 0x96 to address 0x50 and branch on both acknowledgements. Requires a non-stretching peripheral. |
 | `jtag_reset.asm` | UIO5 TCK, UIO6 TMS, UIO4 TDI low. Five rising edges with TMS high, then one low to enter Run-Test/Idle. |
 
 The I²C examples assume a bus initially idle and one controller. The ideal

@@ -3,7 +3,7 @@ from cocotb.triggers import ClockCycles
 
 async def cycles(dut,n):
     if n > 0:
-        await ClockCycles(dut,n,rising=False)
+        await ClockCycles(dut.clk,n,rising=False)
 
 async def reset(dut):
     dut.ena.value=1

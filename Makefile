@@ -4,6 +4,7 @@ generate:
 	dune build rtl/emit.exe
 	_build/default/rtl/emit.exe > src/project.v.new
 	_build/default/rtl/emit.exe retire > formal/retire.v.new
+	python3 scripts/normalize_mux.py src/project.v.new formal/retire.v.new
 	mv src/project.v.new src/project.v
 	mv formal/retire.v.new formal/retire.v
 check-generated: generate

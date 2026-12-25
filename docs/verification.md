@@ -27,3 +27,7 @@ Three one-step checks on the entire generated design verify disabled bidirection
 ## AI assistance
 
 Codex and parallel agents helped research prior work, interpret data sheets, implement Hardcaml and Python, design experiments, debug the build, and write documentation. The verification strategy checks their work against the initial project artifacts, explicit wire bytes, negative tests, Yosys proofs, and repeated execution through independent toolchains. The documented fixtures implement subsets of those devices. They have not been validated against physical sensors.
+
+## Generated Verilog
+
+Hardcaml v0.16 emits nonblocking assignments inside multiway combinational muxes. Verilator reports COMBDLY for that syntax. The generator normalizes only those case arms to blocking assignments using [normalize_mux.py](../scripts/normalize_mux.py). Clocked assignments remain nonblocking. CI regenerates the design and checks the committed Verilog for changes.

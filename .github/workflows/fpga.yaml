@@ -1,0 +1,16 @@
+name: FPGA
+on:
+  workflow_dispatch:
+  push:
+    paths: ['src/project.v','fpga/**','.github/workflows/fpga.yaml']
+permissions:
+  contents: read
+jobs:
+  fpga:
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@v7
+      - name: Substitute inferred memory in this FPGA workspace only
+        run: cp fpga/ram.v src/sram_bb.v
+      - name: Tiny Tapeout simulation board, ICE40UP5K
+        uses: TinyTapeout/tt-gds-action/fpga/ice40up5k@ttihp27a

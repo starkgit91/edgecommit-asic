@@ -7,6 +7,7 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v6
+      - run: make model
       - name: Check the original interrupted-read oracle and timing model
         run: python3 edgecommit.py --csv vectors.csv
       - uses: actions/upload-artifact@v6

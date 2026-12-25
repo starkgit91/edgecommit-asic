@@ -215,6 +215,7 @@ async def capture_ring(dut):
 
 async def run_spi(dut):
     await bmp_boundary(dut)
+    await launched_only(dut)
     await original_traces(dut)
     await profile_cuts(dut)
     await random_modes(dut)
@@ -222,3 +223,27 @@ async def run_spi(dut):
     await suffix_selection(dut)
     await phase_sweep(dut)
     await capture_ring(dut)
+
+
+async def launched_only(dut):
+    """A deselect between the 26th launch and sample must keep frame A."""
+    profile = PROFILES["bmp388"]
+    await configure(dut, profile)
+    dut.ui_in.value = 0x22
+    await cycles(dut, 6)
+    for b in bits(b"\x94") + (0,) * (8+25):
+        dut.ui_in.value = 0x20 | b
+        await cycles(dut, 6)
+        dut.ui_in.value = 0x22 | b
+        await cycles(dut, 6)
+    dut.ui_in.value = 0x20
+    await cycles(dut, 6)
+    assert miso(dut) == bits(bytes.fromhex("84112233"))[25]
+    dut.ui_in.value = 0x24  # deselect while SCLK is still low
+    await cycles(dut, 6)
+    assert miso(dut) is None
+    assert int(dut.uo_out.value) & 0x60 == 0
+    dut.ui_in.value = idle(3)
+    await cycles(dut, 6)
+    reply = await exchange(dut, 3, b"\x94", 48)
+    assert reply[16:] == bits(bytes.fromhex("84112233"))
