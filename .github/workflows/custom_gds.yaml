@@ -1,0 +1,47 @@
+name: custom_gds
+on:
+  workflow_dispatch:
+  push:
+    paths: ['evidence/tt_um_edgecommit.*', 'evidence/SHA256SUMS', '.github/workflows/custom_gds.yaml']
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  package:
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@v7
+      - name: Verify committed delivery hashes
+        working-directory: evidence
+        run: sha256sum -c SHA256SUMS
+      - name: Locate original hosted build
+        id: original
+        run: |
+          number=$(jq -r .workflow_url evidence/commit_id.json | grep -oE '[0-9]+$')
+          echo "run_id=$number" >> "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@v8
+        with:
+          name: tt_submission
+          run-id: ${{ steps.original.outputs.run_id }}
+          github-token: ${{ github.token }}
+          path: original
+      - name: Compare all three files against the hosted build
+        run: |
+          for ext in gds lef v; do
+            cmp "original/tt_submission/tt_um_edgecommit.$ext" "evidence/tt_um_edgecommit.$ext"
+          done
+      - uses: TinyTapeout/tt-gds-action/custom_gds@ttihp27a
+        with:
+          pdk: ihp-sg13cmos5l
+          top_module: tt_um_edgecommit
+          gds_path: evidence/tt_um_edgecommit.gds
+          lef_path: evidence/tt_um_edgecommit.lef
+          verilog_path: evidence/tt_um_edgecommit.v
+      - name: Check repackaged GDS
+        run: cmp tt_submission/tt_um_edgecommit.gds evidence/tt_um_edgecommit.gds
+  precheck:
+    needs: package
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: TinyTapeout/tt-gds-action/precheck@ttihp27a
