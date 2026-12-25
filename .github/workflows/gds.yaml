@@ -2,6 +2,7 @@ name: gds
 
 on:
   push:
+    paths: ['src/**', 'rtl/**', 'info.yaml', '*.py', 'test/**', 'sw/**', 'examples/**', 'board/**', 'scripts/tt_metadata.py', '.github/workflows/gds.yaml']
   workflow_dispatch:
 
 jobs:
@@ -13,10 +14,25 @@ jobs:
         with:
           submodules: recursive
 
-      - name: Build GDS
-        uses: TinyTapeout/tt-gds-action@ttihp27a
+      - name: Fetch official Tiny Tapeout action
+        uses: actions/checkout@v7
         with:
-          pdk: ihp-sg13cmos5l # or ihp-sg13g2
+          repository: TinyTapeout/tt-gds-action
+          ref: ttihp27a
+          path: tt-action
+          persist-credentials: false
+
+      - name: Use native Git for SHA-256 project metadata
+        run: |
+          git -C tt-action rev-parse HEAD
+          sed -i '/^    - name: Make GDS with LibreLane/i\    - name: Read full project revision using native Git\n      shell: bash\n      run: python3 scripts/tt_metadata.py tt' tt-action/action.yml
+          git -C tt-action diff -- action.yml
+
+      - name: Build GDS
+        uses: ./tt-action
+        with:
+          pdk: ihp-sg13cmos5l
+          tools-ref: 18d837117bb87eb958fb0bd8702b498aed1652f7
 
   precheck:
     needs: gds
