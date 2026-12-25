@@ -210,3 +210,17 @@ Keep the same RTL, PDK, tool revisions and period. If the original placement log
 Keep the baseline if the experiment sacrifices correctness or timing. A complete review ties the archive, timing paths, rail checks, LVS, precheck and gate results to the same revision.
 
 **Reference implementations** · [Tiny Tapeout GDS action](https://github.com/TinyTapeout/tt-gds-action/tree/ttihp27a) · [Support tools](https://github.com/TinyTapeout/tt-support-tools/tree/18d837117bb87eb958fb0bd8702b498aed1652f7) · [CMOS5L SRAM integration](https://github.com/TinyTapeout/ttihp-cmos5l-sram-example) · [LibreLane documentation](https://librelane.readthedocs.io/)
+
+## 11. Reproduce the SRAM correction
+
+[An earlier 8×4 run](https://github.com/starkgit91/edgecommit-asic/actions/runs/51786724445) stopped at the final IR drop check. OpenROAD reported nine PSM-0043 shorts on Metal4 at y = 77.355–83.475 µm. The 2×2 reference supplied the stripe code. The macro's abstract has routing obstructions between its VDD! and VDDARRAY! pins. Both pins share VPWR in this design. A full-height stripe crosses the obstruction between them. Leave the final connectivity check enabled.
+
+For the FS orientation the local vertical interval 39.085–45.205 µm transforms to the reported interval by subtracting from 3.78 + 118.78 µm. The first affected column begins at x = 3.36 + 4.26 µm. Use the original IHP macro GDS, show all hierarchy levels and isolate layer 50/0 in KLayout. Compare the gap to the LEF Metal4 OBS section. Reproduce all nine emptiness checks using the PDK installation from Lab 4.
+
+```bash
+python3 -m pip install klayout
+python3 scripts/sram_abstract.py
+git diff --exit-code -- src/RM_IHPSG13_1P_256x16_c2_bm_bist.lef
+```
+
+The [script](../scripts/sram_abstract.py) checks the two upstream view hashes and recursively intersects actual Metal4 shapes with each window expanded by 0.255 µm. It generates a local LEF with only nine obstruction rectangles split. Each opening is 2.81 µm wide around a 2.1 µm stripe. The PDK geometry, pin rectangles, timing libraries and original PDK files remain unchanged. Changing the SRAM revision or moving the macro requires a fresh review. Check both rails after routing, then inspect LVS and hosted precheck.

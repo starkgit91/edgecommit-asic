@@ -16,4 +16,8 @@ adaptations to test infrastructure, FPGA memory and physical configuration.
 Copyright 2026 Tiny Tapeout B.V., 2025 IHP PDK Authors and respective
 LibreLane/OpenLane contributors. Apache-2.0. See LICENSE.Apache-2.0.
 
-PDK views are obtained by the build flow and are not bundled in the source.
+IHP SRAM abstract (src/RM_IHPSG13_1P_256x16_c2_bm_bist.lef)
+Copyright 2025 IHP PDK Authors. Apache-2.0. Derived from IHP-Open-PDK
+e73adb4045731ddec21634146d536380057f6a26. CircuitalSociety opened nine
+Metal4 OBS gaps as documented in scripts/sram_abstract.py. The PDK GDS
+and timing views are fetched by the flow and used without modifications.
