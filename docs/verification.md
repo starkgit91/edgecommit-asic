@@ -31,3 +31,11 @@ Codex and parallel agents helped research prior work, interpret data sheets, imp
 ## Generated Verilog
 
 Hardcaml v0.16 emits nonblocking assignments inside multiway combinational muxes. Verilator reports COMBDLY for that syntax. The generator normalizes only those case arms to blocking assignments using [normalize_mux.py](../scripts/normalize_mux.py). Clocked assignments remain nonblocking. CI regenerates the design and checks the committed Verilog for changes.
+
+## Can the proof catch an error?
+
+First run `make formal` on the real design. Then run `python3 scripts/check_mutation.py`. In a temporary copy of the generated retirement logic the latter changes the requirement from at least the threshold to strictly more than the threshold. It succeeds only if Yosys finds a base-case counterexample. The production Verilog stays untouched. The script checks the current emitter syntax and stops if it no longer recognizes exactly one comparator. This negative control tests the proof's sensitivity to one important defect.
+
+## Replay the capture
+
+[Lab 4](lab-gates.md) explains how to compare two independent simulation captures. The reference [video](../reports/EdgeCommit.mp4) uses the RTL trace at an offset of 4,000 ps. The six-offset file records both interrupted reads and their retries. Run `python3 scripts/validate_edges.py reports/edges.json` to decode them without a waveform viewer.

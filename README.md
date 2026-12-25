@@ -11,6 +11,10 @@ What happens if an SPI controller stops reading a sensor one bit too early? In t
 
 This is a selected device behavior, with the frame header included and dummy clocks excluded. The fixtures also include ADXL346-like discard and BMI160-like replay. The [profile notes](docs/profiles.md) distinguish documented cases from model choices.
 
+[Watch the 21-second replay](reports/EdgeCommit.mp4) · [Inspect the captured transitions](reports/edges.json) · [Follow the five ASIC labs](docs/start.md)
+
+[![Two simulated reads cut at 25 and 26 frame bits](reports/EdgeCommit.png)](reports/EdgeCommit.mp4)
+
 ## Architecture
 
 - **Programmable I/O.** A [32 × 16 sequencer](rtl/pio.ml) executes host-loaded programs after fabrication. [Examples](examples) include UART TX/RX, four SPI controller modes, I²C probes and target acknowledgement, an [I²C data write](docs/i2c_write.md), and JTAG TAP reset.
@@ -42,6 +46,7 @@ The simulation uses the checked-in generated RTL, Icarus Verilog, the IHP SRAM m
 python3 -m pip install -r test/requirements.txt
 make test
 make formal
+sh scripts/lec/run.sh
 make synth
 make fpga
 ```

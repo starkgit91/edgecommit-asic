@@ -1,0 +1,21 @@
+# Compile the small queue controller to generic gates and registers.
+read_verilog formal/retire.v
+synth -top retire
+check -assert
+stat
+write_verilog -noattr scripts/lec/build/retire.v
+
+# Read the emitted file back, keeping the original RTL independent.
+design -reset
+read_verilog scripts/lec/build/retire.v
+rename retire gate
+read_verilog formal/retire.v
+rename retire gold
+proc
+opt_clean
+miter -equiv -flatten -make_outputs gold gate compare
+hierarchy -top compare
+check -assert
+
+# Clear both copies on the first clock. Ignore outputs before that edge.
+sat -verify -tempinduct -seq 1 -maxsteps 8 -set-at 1 in_clear 1 -prove trigger 0 -show-ports

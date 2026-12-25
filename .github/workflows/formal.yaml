@@ -2,7 +2,7 @@ name: Formal verification
 on:
   workflow_dispatch:
   push:
-    paths: ['formal/**', 'src/*.v', 'Makefile', '.github/workflows/formal.yaml']
+    paths: ['scripts/check_mutation.py','scripts/lec/**', 'formal/**', 'src/*.v', 'Makefile', '.github/workflows/formal.yaml']
 permissions:
   contents: read
 jobs:
@@ -15,4 +15,6 @@ jobs:
           github-token: ${{ secrets.GITHUB_TOKEN }}
       - run: yosys -V
       - run: make formal
+      - run: python3 scripts/check_mutation.py
       - run: make synth
+      - run: sh scripts/lec/run.sh

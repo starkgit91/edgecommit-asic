@@ -1,0 +1,48 @@
+# Preserve the memory as a hard macro in the emitted generic netlist.
+read_verilog src/sram_bb.v src/project.v
+hierarchy -check -top tt_um_edgecommit
+synth -top tt_um_edgecommit
+check -assert
+stat
+write_verilog -noattr scripts/lec/build/chip.v
+
+# Load the RTL and the written netlist separately. Turn each macro instance
+# into boundary ports: common arbitrary read data, compared control/data inputs.
+design -reset
+read_verilog src/sram_bb.v src/project.v
+hierarchy -check -top tt_um_edgecommit
+proc
+opt -full
+dffunmap
+select -assert-count 1 t:RM_IHPSG13_1P_256x16_c2_bm_bist
+expose -evert t:RM_IHPSG13_1P_256x16_c2_bm_bist
+check -assert
+design -stash reference
+
+read_verilog src/sram_bb.v scripts/lec/build/chip.v
+hierarchy -check -top tt_um_edgecommit
+proc
+opt_clean
+select -assert-count 1 t:RM_IHPSG13_1P_256x16_c2_bm_bist
+expose -evert t:RM_IHPSG13_1P_256x16_c2_bm_bist
+check -assert
+rename tt_um_edgecommit gate
+design -copy-from reference -as gold tt_um_edgecommit
+
+# Combinational wire names need not have survived optimization. Preserve
+# candidate state names, split buses bitwise, then cut only shared DFFs.
+script scripts/lec/build/names.ys
+rename -hide w:* @candidate %d
+splitnets
+opt_clean -purge
+expose -dff -cut -shared gold gate
+stat
+write_json scripts/lec/build/boundaries.json
+
+# All matched current-state inputs can vary freely. The second step checks
+# the register outputs after one transition, pads and the entire SRAM boundary.
+miter -equiv -flatten gold gate check_step
+hierarchy -top check_step
+opt_clean
+check -assert
+sat -verify -seq 2 -prove-skip 1 -prove trigger 0
