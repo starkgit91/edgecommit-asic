@@ -58,3 +58,21 @@ The [Actions runs](https://github.com/starkgit91/edgecommit-asic/actions) record
 The [original proposal](EdgeCommit.pdf), [research notes](docs/original-proposal.md) and [logical model](edgecommit.py) describe the starting hypothesis. The implemented ISA, timing model and tests are documented separately above. In particular the target handles transactional control alongside the programmable engine. The original speculative instruction list is not the assembler syntax.
 
 The source is offered under [MIT](LICENSE), with [Apache-2.0](LICENSE.Apache-2.0) notices preserved for third-party files. See [NOTICE](NOTICE). The [verification write-up](docs/verification.md) describes AI use and remaining measurement limits.
+
+## Contributing
+
+**Try the BMP388 fixture in five minutes.** From the repository root, use Python 3.10 or newer to decode the recorded SPI simulation. No board or simulator is needed.
+
+```sh
+python3 scripts/validate_edges.py reports/edges.json
+```
+
+Compare the two rows at each of the six clock offsets. After 25 sampled frame bits, the retry replays frame A (`84112233`). After 26, it advances to frame B (`84A1B2C3`). Count the frame header and skip the eight dummy clocks.
+
+For a first contribution, pick one small change.
+
+- Add a sensor profile in [sw/edgecommit.py](sw/edgecommit.py) and cite the datasheet’s retry rule in the [profile notes](docs/profiles.md).
+- Add a protocol test in [test/spi_cases.py](test/spi_cases.py) for a read interrupted during the dummy clocks.
+- Verify one retry by counting sample edges in the [trace](reports/edges.json), or document how you decoded it in the [verification guide](docs/verification.md).
+
+[Open an issue](https://github.com/starkgit91/edgecommit-asic/issues/new) to report a mismatch, or fork the repository and [open a pull request](https://github.com/starkgit91/edgecommit-asic/compare) from your branch into `main`. Include the commit, command, fixture inputs and expected versus observed output. For timing changes, include the clock offset and a short trace excerpt.
