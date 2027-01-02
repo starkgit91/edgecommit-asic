@@ -1,6 +1,6 @@
 # EdgeCommit
 
-**CircuitalSociety · Jane Street Protocol Emulator ASIC Competition · IHP CMOS5L**
+**CircuitalSociety · Jane Street Protocol Emulator ASIC Competition · Based on IHP CMOS5L**
 
 What happens if an SPI controller stops reading a sensor one bit too early? In the BMP388 pressure-frame fixture, after **25** sampled frame bits the retry must repeat the original data. After **26** bits the retry must return the next frame. The hardware has already prepared both responses. Only the sampling history and the end of the transaction determine which one is consumed.
 
